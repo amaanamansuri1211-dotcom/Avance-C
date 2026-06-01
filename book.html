@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Books</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(to right, #1e3c72, #2a5298);
+  color: white;
+}
+
+ .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111;
+      padding: 15px 40px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .footer-text {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 18px;
+  color: #fff;
+  font-weight: bold;
+}
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+ .nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+   .nav-links a:hover {
+      color: orange;
+    }
+
+h1 {
+  text-align: center;
+}
+
+#search {
+  padding: 10px;
+  width: 300px;
+  border-radius: 10px;
+  border: none;
+}
+
+.container {
+  text-align: center;
+}
+
+.book {
+  background: white;
+  color: black;
+  display: inline-block;
+  width: 220px;
+  margin: 15px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.book img {
+  width: 200px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+/*.book img:hover {
+  transform: scale(1.08);
+}*/
+</style>
+
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo"> BookStore</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="book.html">Books</a></li>
+      <li><a href="details.html">detail</a></li>
+      <li><a href="cart.html">Cart </a></li>
+    </ul>
+  </nav>
+
+<h1>Our Collection</h1>
+
+<center>
+<input type="text" id="search" placeholder="Search books...">
+</center>
+
+<div class="container" id="bookList"></div>
+
+<script>
+
+// 🔥 Static Data (NO JSON)
+ let books = [
+  {
+    id: 1,
+    title: "JavaScript Mastery",
+    author: "John Smilga",
+    price: 499,
+    image: "https://covers.openlibrary.org/b/isbn/9781491950296-L.jpg"
+  },
+  {
+    id: 2,
+    title: "HTML & CSS Design",
+    author: "Jon Duckett",
+    price: 399,
+    image: "https://covers.openlibrary.org/b/isbn/9781118008188-L.jpg"
+  },
+  {
+    id: 3,
+    title: "UI/UX Design Guide",
+    author: "Don Norman",
+    price: 530,
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=300"
+  }, 
+    {
+    id: 4,
+    title: "Web Development Bootcamp",
+    author: "Angela Yu",
+    price: 699,
+    image:"https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"
+  },
+
+  // 🔥 NEW 5 BOOKS
+
+  {
+    id: 5,
+    title: "Python Crash Course",
+    author: "Maximilian Schwarzmüller",
+    price: 550,
+    image: "https://covers.openlibrary.org/b/isbn/9781593279509-L.jpg" 
+  },
+  {
+    id: 6,
+    title: "C-Programing",
+    author: "Eric Matthes",
+    price: 480,
+    image:"https://covers.openlibrary.org/b/isbn/9780131103627-L.jpg"
+  },
+  {
+    id: 7,
+    title: "Data Structures & Algorithms",
+    author: "Robert Lafore",
+    price: 620,
+    image: "https://covers.openlibrary.org/b/isbn/9780262033848-L.jpg" 
+  },
+  {
+    id: 8,
+    title: "React",
+    author: "Don Norman",
+    price: 530,
+    image: "https://covers.openlibrary.org/b/isbn/9781492078005-L.jpg"
+  },
+  {
+    id: 9,
+    title: "Learing JS",
+    author: "Colt Steele",
+    price: 750,
+    image: "https://covers.openlibrary.org/b/isbn/9781449331818-L.jpg" 
+  },
+
+];
+
+
+// Display Books
+function displayBooks(data){
+  document.getElementById("bookList").innerHTML = "";
+
+  data.forEach(book => {
+    document.getElementById("bookList").innerHTML += `
+      <div class="book">
+       <img src="${book.image}" onclick="buyNow(${book.id})" style="cursor:pointer;">
+      </div>
+    `;
+  });
+}
+
+// Search Function
+document.getElementById("search").addEventListener("keyup", function(){
+  let value = this.value.toLowerCase();
+
+  let filtered = books.filter(book =>
+    book.title.toLowerCase().includes(value)
+  );
+
+  displayBooks(filtered);
+});
+
+// Add to Cart
+function addToCart(id){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(id);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Added to cart!");
+
+}
+function buyNow(id){
+  // Save selected book in cart
+  let cart = [];
+  cart.push(id);
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  // Redirect to cart (purchase page)
+  window.location.href = "cart.html";
+}
+function buyNow(id){
+  localStorage.setItem("buyBookId", id);
+  window.location.href = "cart.html";
+}
+
+// Initial Load
+displayBooks(books);
+
+
+</script>
+<p class="footer-text">
+  For more updates & latest books, visit our store and explore more .--Thank You !--
+</p>
+</body>
+</html>

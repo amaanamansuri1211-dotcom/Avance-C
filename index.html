@@ -1,0 +1,268 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Premium Book Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111;
+      padding: 15px 40px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+   .nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: orange;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') no-repeat center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      background: rgba(0,0,0,0.6);
+      padding: 40px;
+      border-radius: 10px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+    }
+
+    .hero button {
+      padding: 10px 20px;
+      border: none;
+      background: orange;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    /* FEATURED BOOKS */
+    .featured {
+      padding: 50px;
+      text-align: center;
+    }
+
+    .book-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+   .book-card {
+  width: 220px;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.book-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.book-card h3 {
+  margin: 10px 0 5px;
+}
+
+.book-card p {
+  color: green;
+  font-weight: bold;
+}
+.featured {
+  padding: 60px 20px;
+  background: #f8f8f8;
+}
+
+.book-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+    /* WHY SECTION */
+    .why {
+      background: #222;
+      color: white;
+      padding: 50px;
+      text-align: center;
+    }
+
+    .why-box {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .why-box div {
+      margin: 10px;
+    }
+
+    /* PREMIUM */
+    .premium {
+      text-align: center;
+      padding: 60px;
+      background: linear-gradient(to right, orange, red);
+      color: white;
+    }
+
+    .premium button {
+      padding: 10px 20px;
+      border: none;
+      background: white;
+      color: black;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo"> BookStore</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="book.html">Books</a></li>
+      <li><a href="details.html">detail</a></li>
+      <li><a href="cart.html">Cart </a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Premium Online Book Store</h1>
+      <p>Discover best programming & design books</p>
+      <button onclick="goToBooks()">Explore Books</button>
+    </div>
+  </section>
+
+  <script>
+function goToBooks(){
+  window.location = "book.html";
+}
+</script>
+  <!-- FEATURED -->
+  <section class="featured">
+    <h2>Featured Books</h2>
+
+    <div class="book-container">
+      <div class="book-card">
+       <img src="https://covers.openlibrary.org/b/isbn/9781491950296-L.jpg" alt="Book">
+        <h3>JavaScript Mastery</h3>
+        <p>₹499</p>
+      </div>
+
+      <div class="book-card">
+       <img src="https://covers.openlibrary.org/b/isbn/9781593279509-L.jpg" alt="Book">
+        <h3>Python Pro Guide</h3>
+        <p>₹599</p>
+      </div>
+
+      <div class="book-card">
+        <img src="https://covers.openlibrary.org/b/isbn/9781492078005-L.jpg">
+        <h3>UI/UX Design</h3>
+        <p>₹399</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <h2>Why Choose Us</h2>
+
+    <div class="why-box">
+      <div> Fast Delivery</div>
+      <div> Best Prices</div>
+      <div> Premium Quality</div>
+      <div> Secure Payment</div>
+    </div>
+  </section>
+
+  <!-- PREMIUM -->
+  <section class="premium">
+    <h2>Upgrade to Premium</h2>
+    <p>Get exclusive books, discounts & early access</p>
+    <button>Join Premium</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Premium Book Store | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
+```

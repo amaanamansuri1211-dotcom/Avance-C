@@ -1,0 +1,238 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Store Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111;
+      padding: 15px 40px;
+      color: white;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(to right, orange, red);
+      color: white;
+    }
+
+    /* DETAILS CARD */
+    .container {
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .card {
+      width: 600px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .card h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .info {
+      margin: 15px 0;
+      font-size: 16px;
+    }
+
+    .info span {
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* CATEGORY */
+    .categories {
+      margin-top: 20px;
+    }
+
+    .category-list {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .category {
+      background: #111;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    .buy-btn {
+  margin-top: 12px;
+  padding: 12px 18px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, orange, red);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Hover Effect */
+.buy-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+  background: linear-gradient(45deg, red, orange);
+}
+
+/* Click Effect */
+.buy-btn:active {
+  transform: scale(0.95);
+}
+
+ .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111;
+      padding: 15px 40px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+ .nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+   .nav-links a:hover {
+      color: orange;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo"> BookStore</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="book.html">Books</a></li>
+      <li><a href="details.html">detail</a></li>
+      <li><a href="cart.html">Cart </a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Store Details</h1>
+    <p>Know more about our premium bookstore</p>
+  </div>
+
+  <!-- DETAILS -->
+  <div class="container">
+    <div class="card">
+
+      <h2>📍 Store Information</h2>
+
+      <div class="info">
+        <span>Address:</span> Ahmedabad, Gujarat, India
+      </div>
+
+      <div class="info">
+        <span>Opening Time:</span> 9:00 AM - 9:00 PM
+      </div>
+
+      <div class="info">
+        <span>Contact:</span> +91 9876543210
+      </div>
+
+      <div class="info">
+        <span>Email:</span> bookstore@email.com
+      </div>
+
+      <!-- CATEGORY -->
+      <div class="categories">
+        <h3>📚 Categories</h3>
+
+        <div class="category-list">
+          <div class="category">Programming</div>
+          <div class="category">Design</div>
+          <div class="category">Business</div>
+          <div class="category">Technology</div>
+          <div class="category">Self Development</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <button class="buy-btn" onclick="goToBook()">Buy Now</button>
+
+<script>
+function goToBook() {
+  window.location.href = "book.html";
+}
+</script>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Premium Book Store | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
+
